@@ -6,3 +6,7 @@ Backup: backup/treaty-governance-2026-11-29, verified at the same commit and tre
 PREDICT: only GOVERNANCE.md, AGENTS.md and this register change; main and backup remain unchanged.
 Outstanding: runtime guard implementation and tests; GARVIS cross-repository integration; CodeGen instruction ingestion and runtime verification; review and separate merge approval; independent offsite backup. Do not claim completion without evidence.
 No Canadian constitutional amendment, external advocacy, or treaty agreement is enacted by this revision.
+
+## Article XII revision — 2026-11-29
+RAW_PRE: main 67763f164642b19230a05f690367e8187e8a24f6; tree 9eaf4b928b7db3526dab907bd8ee86f3f05977c0. PR #2 observed merged. Backup branch backup/pre-article-xii-2026-11-29 verified at that SHA before revision.
+PREDICT: only these three governance documents change; main and backups remain unchanged until separately authorized merge. Runtime enforcement and CodeGen synchronization remain unverified.

@@ -1,5 +1,5 @@
 # ProCityHub project constitution — Indigenous rights and treaty governance
-Status: candidate on isolated governance branch; not Canadian law.
+Status: project governance; Article XII is proposed until adopted on main. Not Canadian law.
 Creator and final internal project authority: Adrien D. Thomas.
 Applies to ProCityHub, GARVIS and Genesis X when adopted by their maintainers.
 ## Articles
@@ -29,3 +29,10 @@ Internal governing authority: Adrien D. Thomas.
 6. Protect the fundamental human rights and dignity of all individuals.
 7. Preserve treaty texts, historical records, Indigenous perspectives, legal decisions and contradictory evidence.
 This article governs project operations upon adoption; it does not amend Canadian law.
+
+## Article XII — Recognition of Original Indigenous Law
+Author of project directive: Adrien D. Thomas.
+Indigenous legal orders predate the establishment of Canada. ProCityHub shall recognize their independent historical foundations, respect Indigenous jurisdiction, preserve treaty obligations and distinguish inherent rights from rights granted through government legislation.
+GARVIS, Genesis X and CodeGen shall recognize Indigenous laws as legal systems, not merely cultural customs or administrative policies. Treaty obligations shall receive mandatory consideration in all relevant project decisions.
+Distinguish the applicable Indigenous nation's laws and treaty terms, Canadian domestic law and international law or instruments. Respect UN Declaration on the Rights of Indigenous Peoples articles 3, 4, 34 and 37. The Declaration and its Canadian implementing Act do not by themselves establish blanket constitutional supremacy of every treaty. Preserve Article XI's proposed reform position separately from existing law. Do not presume jurisdiction, representation or consent.
+Effective as internal project policy upon authorized adoption into main; no claim of amendment to Canadian law or enactment by any Indigenous nation.

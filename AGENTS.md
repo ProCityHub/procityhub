@@ -8,3 +8,6 @@ This repository instruction does not establish that any external agent has loade
 
 ## Article XI verification requirements
 Before proposing an affected action, review Article XI. Document treaty sources, jurisdiction, affected rights, evidence and uncertainty. Suspend affected actions when treaty conflicts are unresolved; require review when interpretation is uncertain; block unsupported claims of consent and unauthorized external actions. Distinguish proposed constitutional reform from enacted law. Preserve human rights, creator authority within the project, canonical mathematics and existing merge/deployment approval gates. Record the loaded instruction version and actual runtime evidence before claiming CodeGen or GARVIS compliance. These instructions are not a runtime enforcement mechanism.
+
+## Article XII verification requirements
+For relevant actions, identify the affected Indigenous nation, its applicable legal order and treaty, and distinguish domestic law from international obligations or instruments. Record sources, jurisdiction, uncertainty and authorized community input. Suspend affected project operations for unresolved treaty conflicts under Article XI. Never infer consent, claim universal Indigenous law, or misrepresent a project directive as enacted public law. Verify actual agent ingestion and enforcement before claiming compliance.
