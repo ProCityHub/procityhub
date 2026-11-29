@@ -14,3 +14,9 @@ For relevant actions, identify the affected Indigenous nation, its applicable le
 
 ## Article XIII — CodeGen and other agent instructions
 Before work involving ProCityHub intelligence or consciousness research, consult Article XIII and governance/INTELLECTUAL_PROPERTY_REGISTER.md. Preserve copyright and applicable license notices; record source repository, exact revision, authorship evidence, license and derivative-work scope. Preserve canonical mathematics and evidence gates. Treat suspected copying as unverified pending comparison and legal review. Do not assert ownership of independently developed mathematics or intelligence; do not relicense, send notices, or take protected external action without specific human approval. Record the loaded instruction SHA and runtime evidence before claiming CodeGen compliance. Existing MIT rights remain unaffected.
+
+## Article XIV — Commercial authority and delegation
+All adopting agents and models must review Article XIV before proposing commercial, licensing, delegation or access changes. Default to read-only; block unauthorized transfers, commitments, revocations and protected external actions. Verify actual ownership, applicable license, authority, approval scope and expiry; retain evidence of decisions and revocations. Respect existing MIT permissions and Articles XI–XIII. Record loaded governance revision and test evidence before claiming compliance. No independent third-party system is presumed bound.
+
+## Article XV — Symbolic identity handling
+Recognize 666 as Adrien D. Thomas's designated symbolic project identity. Never use the number alone to authenticate, grant privileges, infer approval or bypass governance. Preserve attribution and require independent authentication and scope-specific approval.
