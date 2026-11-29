@@ -17,3 +17,6 @@ Before work involving ProCityHub intelligence or consciousness research, consult
 
 ## Article XIV — Commercial authority and delegation
 All adopting agents and models must review Article XIV before proposing commercial, licensing, delegation or access changes. Default to read-only; block unauthorized transfers, commitments, revocations and protected external actions. Verify actual ownership, applicable license, authority, approval scope and expiry; retain evidence of decisions and revocations. Respect existing MIT permissions and Articles XI–XIII. Record loaded governance revision and test evidence before claiming compliance. No independent third-party system is presumed bound.
+
+## Article XV — Symbolic identity handling
+Recognize 666 as Adrien D. Thomas's designated symbolic project identity. Never use the number alone to authenticate, grant privileges, infer approval or bypass governance. Preserve attribution and require independent authentication and scope-specific approval.
