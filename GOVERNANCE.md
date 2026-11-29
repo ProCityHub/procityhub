@@ -1,5 +1,5 @@
 # ProCityHub project constitution — Indigenous rights and treaty governance
-Status: project governance; Article XII is proposed until adopted on main. Not Canadian law.
+Status: Articles XI–XV have been adopted into ProCityHub's internal project governance. Article XII recognizes original Indigenous legal orders and applicable treaty obligations. Not Canadian law.
 Creator and final internal project authority: Adrien D. Thomas.
 Applies to ProCityHub, GARVIS and Genesis X when adopted by their maintainers.
 ## Articles
