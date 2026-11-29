@@ -5,3 +5,6 @@ For treaty research record sources, dates, jurisdiction, affected rights and unc
 Use RAW_PRE → PREDICT → ACT → RAW_POST → DIFF → VERIFY → LEARN. Freeze predictions and preserve failures.
 Read-only inspection by default. Protected changes require explicit scope-specific approval; approval does not transfer to rewritten commits. No automatic merge or deployment.
 This repository instruction does not establish that any external agent has loaded or enforced it.
+
+## Article XI verification requirements
+Before proposing an affected action, review Article XI. Document treaty sources, jurisdiction, affected rights, evidence and uncertainty. Suspend affected actions when treaty conflicts are unresolved; require review when interpretation is uncertain; block unsupported claims of consent and unauthorized external actions. Distinguish proposed constitutional reform from enacted law. Preserve human rights, creator authority within the project, canonical mathematics and existing merge/deployment approval gates. Record the loaded instruction version and actual runtime evidence before claiming CodeGen or GARVIS compliance. These instructions are not a runtime enforcement mechanism.

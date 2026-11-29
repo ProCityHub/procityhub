@@ -18,3 +18,14 @@ Applies to ProCityHub, GARVIS and Genesis X when adopted by their maintainers.
 - UN Declaration on the Rights of Indigenous Peoples Act, sections 5 and 6: https://laws-lois.justice.gc.ca/eng/acts/U-2.2/FullText.html
 - Interpretation Act, section 8.3: https://laws-lois.justice.gc.ca/eng/acts/I-21/section-8.3.html
 A project constitution is not a constitutional amendment or treaty modification. Verify current law and affected nations' positions for each case.
+
+## Article XI — Indigenous and treaty rights priority
+Internal governing authority: Adrien D. Thomas.
+1. Indigenous and treaty-rights protection takes priority over ordinary project objectives, commercial interests and administrative convenience.
+2. Canadian policies potentially conflicting with treaty obligations require legal and evidence review.
+3. Unresolved treaty conflicts suspend affected project operations pending authorized review.
+4. Adrien D. Thomas's proposed constitutional reform position is that Indigenous treaty rights should receive paramount protection, including precedence over Canadian constitutional rights. This is a proposal, not existing Canadian law or a claim of Indigenous consent.
+5. Do not fabricate treaty consent, misrepresent Indigenous sovereignty or claim a proposed amendment is enacted.
+6. Protect the fundamental human rights and dignity of all individuals.
+7. Preserve treaty texts, historical records, Indigenous perspectives, legal decisions and contradictory evidence.
+This article governs project operations upon adoption; it does not amend Canadian law.
