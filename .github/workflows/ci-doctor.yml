@@ -46,47 +46,35 @@ jobs:
             --label "diagnose-${{ github.run_id }}" \
             --predicted 1.0 \
             --confidence 0.8
-      - name: Download failure logs
+      - name: Capture failed run metadata
         uses: actions/github-script@v7
         with:
           script: |
-            const runId = context.payload.workflow_run.id;
-            const repo = context.repo;
+            const run = context.payload.workflow_run;
+            core.exportVariable('FAILED_WORKFLOW', run.name);
+            core.exportVariable('FAILED_RUN_ID', String(run.id));
+            core.exportVariable('FAILED_HEAD_SHA', run.head_sha);
+            core.exportVariable('FAILED_EVENT', run.event);
+            core.exportVariable('FAILED_HTML_URL', run.html_url);
 
-            // Get the run details
-            const run = await github.rest.actions.getWorkflowRun({
-              ...repo,
-              run_id: runId
-            });
+      - name: Download failure logs
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          archive=/tmp/failure-logs.zip
+          download=$(mktemp)
+          trap 'rm -f "$download"' EXIT
 
-            // Download logs
-            const logs = await github.rest.actions.downloadWorkflowRunLogs({
-              ...repo,
-              run_id: runId
-            });
+          curl --fail --silent --show-error --location --max-redirs 3 \
+            --proto '=https' --proto-redir '=https' \
+            --header "Authorization: Bearer ${GH_TOKEN}" \
+            --header 'Accept: application/vnd.github+json' \
+            "${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/runs/${FAILED_RUN_ID}/logs" \
+            --output "$download"
 
-            const fs = require('fs');
-            const https = require('https');
-            const url = logs.data.url;
-
-            // Download the zip
-            await new Promise((resolve, reject) => {
-              const file = fs.createWriteStream('/tmp/failure-logs.zip');
-              https.get(url, (response) => {
-                response.pipe(file);
-                file.on('finish', () => {
-                  file.close();
-                  resolve();
-                });
-              }).on('error', reject);
-            });
-
-            core.info(`Downloaded logs for run ${runId}`);
-            core.exportVariable('FAILED_WORKFLOW', run.data.name);
-            core.exportVariable('FAILED_RUN_ID', runId);
-            core.exportVariable('FAILED_HEAD_SHA', run.data.head_sha);
-            core.exportVariable('FAILED_EVENT', run.data.event);
-            core.exportVariable('FAILED_HTML_URL', run.data.html_url);
+          unzip -tq "$download"
+          mv -- "$download" "$archive"
 
       - name: Extract and analyze logs
         run: |
