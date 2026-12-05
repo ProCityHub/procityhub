@@ -35,8 +35,8 @@ V_φ = V_QM · cosh((α - β)/2 · ln(A/B))
 ## Key Properties
 
 1. **Symmetric paths (A = B):** V_φ = V_QM = O. The models are identical.
-2. **Asymmetric paths (A ≠ B):** V_φ > V_QM. The models diverge.
-3. **The divergence grows with asymmetry:** As A/B → 0 or ∞, V_φ → ∞ while V_QM → 0.
+2. **Asymmetric paths (A ≠ B):** For O > 0 and A, B > 0, V_φ > V_QM. The models differ.
+3. **Extreme asymmetry:** For fixed finite O > 0 and A, B > 0, write r = A/B. Then V_φ = O · (r^α + r^β)/(1 + r) and V_QM = 2 · O · √r/(1 + r). Both tend to zero as r → 0 or ∞, since 0 < β < α < 1. Their ratio V_φ/V_QM = cosh((α − β)/2 · ln r) tends to infinity; this is relative divergence, not unbounded visibility. The absolute difference tends to zero.
 4. **No free parameters:** α and β are fixed by the golden ratio. There is nothing to tune.
 
 ## Adjudication
