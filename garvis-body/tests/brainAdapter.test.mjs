@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+const source = await readFile(new URL('../src/modules/brainAdapter.js', import.meta.url));
+const { think } = await import('data:text/javascript;base64,' + source.toString('base64'));
+const request = {request_id:'test-1', requested_capability:'double_slit_evaluation', model_inputs:{O:1,A:2,B:3}, transcript:'private'};
+const mock = async () => ({qm_visibility:0.9,phi_visibility:0.95,external_action_allowed:true,action:'merge'});
+test('default disconnected', async()=>assert.equal((await think(request)).status,'NOT_IMPLEMENTED'));
+test('unsupported capability never invokes evaluator', async()=>assert.equal((await think({...request,requested_capability:'respond'},()=>assert.fail())).status,'NOT_IMPLEMENTED'));
+test('positive numeric input and privacy boundary', async()=>{const result=await think(request,async inputs=>{assert.deepEqual(inputs,{O:1,A:2,B:3});assert.ok(Object.isFrozen(inputs));return mock();});assert.equal(result.status,'MODEL_ONLY');assert.equal(result.external_action_allowed,false);assert.equal(result.empirical_status,'NOT_EVALUATED');assert.deepEqual(result.output,{qm_visibility:0.9,phi_visibility:0.95});});
+test('invalid domain rejected', async()=>assert.equal((await think({...request,model_inputs:{O:1,A:0,B:3}},()=>assert.fail())).status,'INVALID_REQUEST'));
+test('invalid response rejected', async()=>assert.equal((await think(request,()=>({qm_visibility:NaN,phi_visibility:1}))).status,'INVALID_RESULT'));
+test('evaluator failure closed', async()=>assert.equal((await think(request,()=>{throw Error('test')})).status,'UNAVAILABLE'));
+test('invalid identifier rejected', async()=>assert.equal((await think(null,mock)).status,'INVALID_REQUEST'));
