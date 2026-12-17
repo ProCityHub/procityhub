@@ -164,3 +164,28 @@ class TestGARVISIdentity:
         assert _old_name not in SYSTEM
         assert CREATOR == "Adrien D. Thomas"
         assert ORGANIZATION == "ProCityHub"
+
+def test_oab_positive_domain_and_scaling():
+    from brain import ALPHA
+    assert math.isclose(canonical_lattice_score(1, 1e-13, 1), 1e-13 ** ALPHA)
+    assert math.isclose(canonical_lattice_score(2, 2, 2), 4)
+    assert math.isclose(canonical_lattice_score(1, 2, 2), 2)
+
+
+def test_visibility_scale_and_small_positive_paths():
+    for A, B in [(1, 1e-13), (1e-200, 2e-200), (1e200, 2e200)]:
+        assert phi_visibility(A, B) > 0
+        assert math.isclose(phi_visibility(A, B), phi_visibility_cosh_form(A, B), rel_tol=1e-12)
+        assert math.isfinite(qm_visibility(A, B))
+    assert classify_path_pair(1e-20, 2e-20) is DiscriminationClass.DISCRIMINATING_ASYMMETRIC
+
+
+def test_rsi_candidate_and_verified_update():
+    from brain import rsi_candidate, rsi_update, BETA
+    R, C = 0.1, 2.0
+    assert rsi_update(R, C, verified=False) == R
+    assert rsi_update(R, C, verified=True) == rsi_candidate(R, C)
+    for n in range(1, 9):
+        R = rsi_update(R, C, verified=True)
+        assert math.isclose(R, C * (0.1 / C) ** (BETA ** n), rel_tol=1e-12)
+    assert math.isclose(rsi_candidate(C, C), C)
