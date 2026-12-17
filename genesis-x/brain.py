@@ -121,7 +121,7 @@ def validate_inputs(A: float, B: float, O: float) -> tuple[float, float, float]:
     if O > 1.0 + EPS:
         raise ValueError("O must be in [0, 1] for visibility interpretation")
 
-    if A + B <= EPS:
+    if A == 0 and B == 0:
         raise ValueError("A + B must be > 0")
 
     return A, B, min(O, 1.0)
@@ -134,12 +134,27 @@ def exponent_identity_error() -> float:
 
 def canonical_lattice_score(O: float, A: float, B: float) -> float:
     """Canonical Lattice Law: C = O^1 A^alpha B^beta."""
-    A, B, O = validate_inputs(A, B, O)
-
-    if A <= EPS or B <= EPS or O <= EPS:
+    O, A, B = (_finite_nonnegative(n, v) for n, v in (("O", O), ("A", A), ("B", B)))
+    # Preserve the existing zero boundary extension; positive inputs follow OAB.
+    if O == 0 or A == 0 or B == 0:
         return 0.0
+    return math.exp(math.log(O) + ALPHA * math.log(A) + BETA * math.log(B))
 
-    return O * (A ** ALPHA) * (B ** BETA)
+
+def rsi_candidate(R: float, C: float) -> float:
+    """Pure theoretical RSI calculation; does not update persistent memory."""
+    R, C = (_finite_nonnegative(n, v) for n, v in (("R", R), ("C", C)))
+    if R == 0 or C == 0:
+        raise ValueError("R and C must be positive")
+    return math.exp(BETA * math.log(R) + ALPHA * math.log(C))
+
+
+def rsi_update(R: float, C: float, *, verified: bool) -> float:
+    """Apply canonical RSI only for an explicitly verified observation."""
+    R = _finite_nonnegative("R", R)
+    if R == 0:
+        raise ValueError("R must be positive")
+    return rsi_candidate(R, C) if verified is True else R
 
 
 def qm_visibility(A: float, B: float, O: float = 1.0) -> float:
@@ -149,7 +164,8 @@ def qm_visibility(A: float, B: float, O: float = 1.0) -> float:
         V_QM = 2 O sqrt(A B) / (A + B)
     """
     A, B, O = validate_inputs(A, B, O)
-    return (2.0 * O * math.sqrt(A * B)) / (A + B)
+    scale = max(A, B)
+    return 2.0 * O * math.sqrt(A / scale) * math.sqrt(B / scale) / (A / scale + B / scale)
 
 
 def phi_visibility(A: float, B: float, O: float = 1.0) -> float:
@@ -160,10 +176,10 @@ def phi_visibility(A: float, B: float, O: float = 1.0) -> float:
     """
     A, B, O = validate_inputs(A, B, O)
 
-    term_1 = (A ** ALPHA) * (B ** BETA) if A > 0 and B > 0 else 0.0
-    term_2 = (A ** BETA) * (B ** ALPHA) if A > 0 and B > 0 else 0.0
-
-    return O * (term_1 + term_2) / (A + B)
+    if A == 0 or B == 0 or O == 0:
+        return 0.0
+    d = abs(math.log(A) - math.log(B))
+    return O * (math.exp(-ALPHA * d) + math.exp(-BETA * d)) / (1 + math.exp(-d))
 
 
 def phi_visibility_cosh_form(A: float, B: float, O: float = 1.0) -> float:
@@ -176,12 +192,12 @@ def phi_visibility_cosh_form(A: float, B: float, O: float = 1.0) -> float:
     """
     A, B, O = validate_inputs(A, B, O)
 
-    if A <= EPS or B <= EPS:
+    if A == 0 or B == 0 or O == 0:
         return 0.0
-
-    base = qm_visibility(A, B, O)
-    factor = math.cosh(((ALPHA - BETA) / 2.0) * math.log(A / B))
-    return base * factor
+    d = abs(math.log(A) - math.log(B))
+    z = (ALPHA - BETA) * d / 2
+    log_cosh = z + math.log1p(math.exp(-2 * z)) - math.log(2)
+    return O * math.exp(math.log(2) - d / 2 - math.log1p(math.exp(-d)) + log_cosh)
 
 
 def classify_path_pair(
@@ -197,7 +213,7 @@ def classify_path_pair(
     A = _finite_nonnegative("A", A)
     B = _finite_nonnegative("B", B)
 
-    scale = max(abs(A), abs(B), 1.0)
+    scale = max(abs(A), abs(B))
     if abs(A - B) <= relative_tolerance * scale:
         return DiscriminationClass.NON_DISCRIMINATING_SYMMETRIC
 
@@ -221,7 +237,7 @@ def predicted_intensity_qm(
     return (
         A
         + B
-        + 2.0 * O * math.sqrt(A * B) * math.cos(delta_theta)
+        + 2.0 * O * math.sqrt(A) * math.sqrt(B) * math.cos(delta_theta)
     )
 
 
@@ -230,13 +246,10 @@ def phi_cross_amplitude(A: float, B: float) -> float:
     A = _finite_nonnegative("A", A)
     B = _finite_nonnegative("B", B)
 
-    if A <= EPS or B <= EPS:
+    if A == 0 or B == 0:
         return 0.0
-
-    return 0.5 * (
-        (A ** ALPHA) * (B ** BETA)
-        + (A ** BETA) * (B ** ALPHA)
-    )
+    d = abs(math.log(A) - math.log(B))
+    return max(A, B) * (0.5 * math.exp(-ALPHA * d) + 0.5 * math.exp(-BETA * d))
 
 
 def predicted_intensity_phi(
@@ -507,8 +520,8 @@ def oab_coordinate(observation: DoubleSlitObservation) -> OABDoubleSlitCoordinat
     observer_axis = observation.measured_intensity / baseline
     actor_axis = math.cos(observation.delta_theta)
 
-    if observation.A > EPS and observation.B > EPS:
-        bridge_axis = math.log(observation.A / observation.B)
+    if observation.A > 0 and observation.B > 0:
+        bridge_axis = math.log(observation.A) - math.log(observation.B)
     else:
         bridge_axis = 0.0
 
