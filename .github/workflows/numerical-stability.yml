@@ -117,7 +117,7 @@ jobs:
       - name: Run full test suite
         working-directory: genesis-x
         id: pytest
-        run: pytest tests/ -v --junitxml=test-results.xml
+        run: python -m pytest tests/ -v --junitxml=test-results.xml
 
       - name: Brain gate — observe & falsify
         if: always()
