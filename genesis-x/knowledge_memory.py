@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 from mathematical_reasoning import derive
 
 
-def remember_finding(path, conjecture, inputs, source):
+def finding_payload(conjecture, inputs, source):
     if not isinstance(source, str) or not source.strip():
         raise ValueError("Source required")
     finding = derive(conjecture, inputs)
@@ -17,12 +17,22 @@ def remember_finding(path, conjecture, inputs, source):
                "samples": [[str(x), str(y)] for x, y in finding.samples],
                "counterexamples": [str(x) for x in finding.counterexamples],
                "kind": kind, "source": source}
+    return payload
+
+
+def remember_finding(path, conjecture, inputs, source):
+    return remember_findings(path, [(conjecture, inputs, source)])[0]
+
+
+def remember_findings(path, records):
+    rows = [(datetime.now(timezone.utc).isoformat(),
+             json.dumps(finding_payload(conjecture, inputs, source)))
+            for conjecture, inputs, source in records]
     with closing(sqlite3.connect(path)) as db, db:
         db.execute("CREATE TABLE IF NOT EXISTS findings "
                    "(id INTEGER PRIMARY KEY, created TEXT NOT NULL, payload TEXT NOT NULL)")
-        cursor = db.execute("INSERT INTO findings(created, payload) VALUES (?, ?)",
-                            (datetime.now(timezone.utc).isoformat(), json.dumps(payload)))
-        return cursor.lastrowid
+        return tuple(db.execute("INSERT INTO findings(created, payload) VALUES (?, ?)",
+                                row).lastrowid for row in rows)
 
 
 def recall_finding(path, key):
