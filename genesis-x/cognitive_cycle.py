@@ -1,0 +1,26 @@
+"""Bounded theoretical cognitive cycle — Adrien D. Thomas / ProCityHub."""
+from dataclasses import dataclass
+from cognition import compare
+from discovery import fibonacci_alternatives
+
+
+@dataclass(frozen=True)
+class CycleResult:
+    recalled_id: int
+    candidate_ids: tuple[int, ...]
+    log_ratio: float
+
+
+def cognitive_cycle(memory, recalled_id: int, count: int) -> CycleResult:
+    """Recall, discover, simulate, compare and preserve theoretical candidates.
+
+    A recalled candidate is a theoretical starting point, not verified RSI.
+    Each invocation is finite and has no external action authority.
+    """
+    recalled = memory.recall(recalled_id)
+    forward, reverse = fibonacci_alternatives(recalled.proposed, count)
+    difference = compare(forward, reverse)
+    ids = tuple(memory.remember(step, f"cycle:{recalled_id}:{trajectory.label}:{index}")
+                for trajectory in (forward, reverse)
+                for index, step in enumerate(trajectory.steps))
+    return CycleResult(recalled_id, ids, difference)
