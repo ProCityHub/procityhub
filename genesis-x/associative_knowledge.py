@@ -3,7 +3,7 @@ import json
 import sqlite3
 from contextlib import closing
 from mathematical_reasoning import Conjecture, derive
-from knowledge_memory import remember_finding
+from knowledge_memory import remember_findings
 
 
 def normalize(coefficients):
@@ -43,10 +43,9 @@ def compare_conjectures(left, right, inputs):
 def discover_from_memory(path, conjecture, inputs, limit=20):
     """Persist derived differences with source record links; originals unchanged."""
     samples = tuple(inputs)
-    keys = []
+    records = []
     for key, record, _, _ in related_findings(path, conjecture, limit):
         other = Conjecture(record["name"], tuple(record["coefficients"]))
         finding = compare_conjectures(conjecture, other, samples)
-        keys.append(remember_finding(path, finding.conjecture, samples,
-                                     f"comparison:parent:{key}"))
-    return tuple(keys)
+        records.append((finding.conjecture, samples, f"comparison:parent:{key}"))
+    return remember_findings(path, records)
