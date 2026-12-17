@@ -18,6 +18,9 @@ def remember_findings(path, records):
         db.execute("CREATE TABLE IF NOT EXISTS content(hash TEXT PRIMARY KEY,payload TEXT NOT NULL)")
         db.execute("CREATE TABLE IF NOT EXISTS occurrences(id INTEGER PRIMARY KEY,created TEXT NOT NULL,source TEXT NOT NULL,hash TEXT NOT NULL REFERENCES content(hash))")
         db.execute("CREATE INDEX IF NOT EXISTS occurrence_hash ON occurrences(hash,id)")
+        for table in ("content","occurrences"):
+            for operation in ("UPDATE","DELETE"):
+                db.execute(f"CREATE TRIGGER IF NOT EXISTS immutable_{table}_{operation} BEFORE {operation} ON {table} BEGIN SELECT RAISE(ABORT, 'append-only record'); END")
         keys=[]
         for digest,raw,source,created in rows:
             db.execute("INSERT OR IGNORE INTO content VALUES (?,?)",(digest,raw))
@@ -41,6 +44,7 @@ def related_findings(path,conjecture,limit=20):
     powers={i for i,c in enumerate(target) if c}
     matches=[]
     with closing(sqlite3.connect(path)) as db:
+        db.execute("BEGIN")
         for digest,raw in db.execute("SELECT hash,payload FROM content"):
             record=json.loads(raw)
             other=normalize(record["coefficients"])
@@ -50,3 +54,16 @@ def related_findings(path,conjecture,limit=20):
                 for key,source in db.execute("SELECT id,source FROM occurrences WHERE hash=? ORDER BY id LIMIT ?",(digest,limit)):
                     matches.append((key,dict(record,source=source),overlap,exact))
     return tuple(sorted(matches,key=lambda r:(-int(r[3]),-r[2],r[0]))[:limit])
+
+
+def relationship_graph(path):
+    """Read lineage from one consistent snapshot of occurrence provenance."""
+    with closing(sqlite3.connect(path)) as db:
+        rows=tuple(db.execute("SELECT id,source FROM occurrences ORDER BY id"))
+    keys={key for key,_ in rows}
+    edges=[]
+    for key,source in rows:
+        parts=source.split(":")
+        if len(parts)==3 and parts[0] in ("reflection","comparison") and parts[1]=="parent" and parts[2].isdigit() and int(parts[2]) in keys:
+            edges.append((int(parts[2]),key,parts[0]))
+    return tuple(edges)
