@@ -144,6 +144,7 @@ jobs:
           python benchmark_backends.py > backend-benchmark.json
           cat backend-benchmark.json
           python benchmark_scaling.py > scaling-benchmark.json
+          python benchmark_append_scaling.py > append-scaling-benchmark.json
 
       - name: Brain gate — observe & falsify
         if: always()
@@ -168,6 +169,7 @@ jobs:
             genesis-x/reflection-benchmark.json
             genesis-x/backend-benchmark.json
             genesis-x/scaling-benchmark.json
+            genesis-x/append-scaling-benchmark.json
             .garvis/brain-ledger.json
           include-hidden-files: true
           retention-days: 7
