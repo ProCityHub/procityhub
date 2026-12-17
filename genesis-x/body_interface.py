@@ -1,0 +1,19 @@
+"""Offline mathematical envelope prototype, Adrien D. Thomas / ProCityHub.
+
+Not connected to the live body. No actions or persistent writes.
+"""
+from dataclasses import asdict
+from cognition import explore
+
+
+def evaluate_envelope(envelope: dict) -> dict:
+    request_id = envelope.get("request_id")
+    if envelope.get("operation") != "mathematical_exploration":
+        return {"request_id": request_id, "status": "NOT_IMPLEMENTED", "output": None}
+    try:
+        values = envelope["inputs"]
+        candidate = explore(values["O"], values["A"], values["B"], values["R"])
+    except (KeyError, TypeError, ValueError, OverflowError):
+        return {"request_id": request_id, "status": "INVALID_INPUT", "output": None}
+    return {"request_id": request_id, "status": "THEORETICAL",
+            "output": asdict(candidate)}
