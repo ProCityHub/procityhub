@@ -50,14 +50,22 @@ def simulate(label: str, R: float, inputs) -> Simulation:
     """Propagate candidate RSI through explicitly supplied OAB triples."""
     if not math.isfinite(R) or R <= 0:
         raise ValueError("Positive finite initial RSI required")
+    from logarithmic_rsi import log_coherence, log_candidate
     initial = R
+    state = math.log(R)
     steps = []
     for O, A, B in inputs:
-        candidate = explore(O, A, B, R)
-        if not math.isfinite(candidate.proposed) or candidate.proposed <= 0:
+        coherence_log = log_coherence(O, A, B)
+        next_state = log_candidate(state, coherence_log)
+        try:
+            coherence = math.exp(coherence_log)
+            proposed = math.exp(next_state)
+        except OverflowError as exc:
+            raise ValueError("Candidate outside representable positive domain") from exc
+        if not all(math.isfinite(v) and v > 0 for v in (coherence, proposed)):
             raise ValueError("Candidate outside representable positive domain")
-        steps.append(candidate)
-        R = candidate.proposed
+        steps.append(Candidate(O, A, B, coherence, R, proposed))
+        state, R = next_state, proposed
     return Simulation(label, initial, tuple(steps))
 
 
