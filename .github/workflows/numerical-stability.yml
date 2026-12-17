@@ -135,6 +135,8 @@ jobs:
           cat benchmark-results.json
           python benchmark_recursive.py > recursive-results.json
           cat recursive-results.json
+          python benchmark_heartbeat.py > heartbeat-benchmark.json
+          cat heartbeat-benchmark.json
 
       - name: Brain gate — observe & falsify
         if: always()
@@ -154,6 +156,7 @@ jobs:
             genesis-x/test-results.xml
             genesis-x/benchmark-results.json
             genesis-x/recursive-results.json
+            genesis-x/heartbeat-benchmark.json
             .garvis/brain-ledger.json
           include-hidden-files: true
           retention-days: 7
