@@ -128,6 +128,12 @@ jobs:
         id: pytest
         run: python -m pytest tests/ -v --junitxml=test-results.xml
 
+      - name: Mathematical performance benchmark
+        working-directory: genesis-x
+        run: |
+          python benchmark_math.py > benchmark-results.json
+          cat benchmark-results.json
+
       - name: Brain gate — observe & falsify
         if: always()
         run: |
@@ -144,6 +150,8 @@ jobs:
           path: |
             genesis-x/stability-results.json
             genesis-x/test-results.xml
+            genesis-x/benchmark-results.json
             .garvis/brain-ledger.json
+          include-hidden-files: true
           retention-days: 7
 
