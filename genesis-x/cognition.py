@@ -64,3 +64,37 @@ def simulate(label: str, R: float, inputs) -> Simulation:
 def compare(left: Simulation, right: Simulation) -> float:
     """Signed log ratio of theoretical final states, not a truth score."""
     return math.log(left.final) - math.log(right.final)
+
+
+@dataclass(frozen=True)
+class MathematicalComparison:
+    left: Simulation
+    right: Simulation
+    log_ratio: float
+
+
+def reason(label: str, R: float, left_inputs, right_inputs) -> MathematicalComparison:
+    """Compare supplied hypotheses without interpreting magnitude as truth."""
+    left = simulate(label + ":left", R, left_inputs)
+    right = simulate(label + ":right", R, right_inputs)
+    return MathematicalComparison(left, right, compare(left, right))
+
+
+@dataclass(frozen=True)
+class LearningRecord:
+    candidate: Candidate
+    observed_coherence: float
+    source: str
+    verified: bool
+    resulting_state: float
+
+
+def record_learning(candidate: Candidate, observed_C: float, source: str,
+                    *, verified: bool) -> LearningRecord:
+    """Construct an in-memory record; caller owns verification and persistence."""
+    if not isinstance(source, str) or not source.strip():
+        raise ValueError("Observation source required")
+    if not math.isfinite(observed_C) or observed_C <= 0:
+        raise ValueError("Positive finite observed coherence required")
+    return LearningRecord(candidate, observed_C, source, verified is True,
+                          learn(candidate, observed_C, verified=verified))
