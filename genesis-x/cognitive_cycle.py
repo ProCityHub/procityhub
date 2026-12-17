@@ -20,7 +20,7 @@ def cognitive_cycle(memory, recalled_id: int, count: int) -> CycleResult:
     recalled = memory.recall(recalled_id)
     forward, reverse = fibonacci_alternatives(recalled.proposed, count)
     difference = compare(forward, reverse)
-    ids = tuple(memory.remember(step, f"cycle:{recalled_id}:{trajectory.label}:{index}")
+    ids = memory.remember_many((step, f"cycle:{recalled_id}:{trajectory.label}:{index}")
                 for trajectory in (forward, reverse)
                 for index, step in enumerate(trajectory.steps))
     return CycleResult(recalled_id, ids, difference)
