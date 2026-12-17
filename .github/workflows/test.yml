@@ -44,22 +44,25 @@ jobs:
         working-directory: genesis-x
         run: python brain.py
 
-      - name: Run pytest suite (13 tests)
+      - name: Run pytest suite
         working-directory: genesis-x
-        run: pytest tests/ -v
+        id: pytest
+        run: pytest tests/ -v --junitxml=test-results.xml
 
-      - name: Upload test results
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: test-results-py${{ matrix.python-version }}
-          path: genesis-x/.pytest_cache/
-          retention-days: 7
       - name: Brain gate — observe & falsify
         if: always()
         run: |
           python3 ci-fix-bot/brain_gate.py observe \
             --agent test-agent \
             --label "test-${{ github.run_id }}" \
-            --observed "${{ (job.status == 'success' && 1.0) || 0.0 }}" || true
-          python3 ci-fix-bot/brain_gate.py falsify --agent test-agent || true
+            --observed "${{ (steps.pytest.outcome == 'success' && 1.0) || 0.0 }}"
+          python3 ci-fix-bot/brain_gate.py falsify --agent test-agent
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results-py${{ matrix.python-version }}
+          path: |
+            genesis-x/test-results.xml
+            .garvis/brain-ledger.json
+          retention-days: 7
