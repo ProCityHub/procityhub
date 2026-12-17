@@ -3,11 +3,13 @@ name: GARVIS Numerical Stability Agent
 on:
   push:
     paths:
-      - 'genesis-x/brain.py'
+      - 'genesis-x/*.py'
+      - '.github/workflows/numerical-stability.yml'
       - 'genesis-x/tests/**'
   pull_request:
     paths:
-      - 'genesis-x/brain.py'
+      - 'genesis-x/*.py'
+      - '.github/workflows/numerical-stability.yml'
       - 'genesis-x/tests/**'
   workflow_dispatch:
 
