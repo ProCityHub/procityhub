@@ -36,3 +36,17 @@ def test_comparison_and_empty_trajectory():
     assert compare(left, right) < 0
     assert compare(left, left) == 0
     assert simulate("empty", 1, []).final == 1
+
+
+def test_reason_and_learning_record():
+    from cognition import reason, record_learning
+
+    result = reason("alternatives", 1, [(1, 2, 2)], [(1, 4, 4)])
+    assert result.log_ratio < 0
+    candidate = result.left.steps[0]
+    record = record_learning(candidate, 4, "synthetic test", verified=False)
+    assert record.resulting_state == candidate.prior
+    assert record.observed_coherence == 4
+    assert record.candidate == candidate
+    verified = record_learning(candidate, 4, "synthetic test", verified=True)
+    assert verified.resulting_state > candidate.proposed
