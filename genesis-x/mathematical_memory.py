@@ -29,6 +29,18 @@ class MathematicalMemory:
             )
         return cursor.lastrowid
 
+    def remember_many(self, records):
+        rows = []
+        for candidate, source in records:
+            if not isinstance(source, str) or not source.strip():
+                raise ValueError("Source required")
+            rows.append((datetime.now(timezone.utc).isoformat(), source,
+                         json.dumps(asdict(candidate), allow_nan=False, sort_keys=True)))
+        with self.db:
+            return tuple(self.db.execute(
+                "INSERT INTO candidates(created,source,payload) VALUES (?,?,?)",
+                row).lastrowid for row in rows)
+
     def recall(self, record_id: int) -> Candidate:
         row = self.db.execute(
             "SELECT payload FROM candidates WHERE id = ?", (record_id,)
