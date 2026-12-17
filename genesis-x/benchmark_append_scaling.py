@@ -41,17 +41,17 @@ def audit_knowledge(source, destination):
             "original_bytes":source.stat().st_size,"projection_bytes":destination.stat().st_size}
 
 
-def benchmark():
+def benchmark(cycles=1000):
     import append_knowledge as new
-    import cognitive_cycle as cc
+    import knowledge_memory as km
     import knowledge_reflection as kr
     import associative_knowledge as ak
     from unittest.mock import patch
-    with patch.object(cc,"remember_finding",new.remember_finding), patch.object(kr,"remember_finding",new.remember_finding), patch.object(kr,"recall_finding",new.recall_finding), patch.object(ak,"remember_findings",new.remember_findings), patch.object(ak,"related_findings",new.related_findings):
-        return run()
+    with patch.object(km,"remember_finding",new.remember_finding), patch.object(kr,"remember_finding",new.remember_finding), patch.object(kr,"recall_finding",new.recall_finding), patch.object(ak,"remember_findings",new.remember_findings), patch.object(ak,"related_findings",new.related_findings):
+        return run(cycles)
 
 
-def run():
+def run(cycles):
     report={"platform":platform.platform(),"python":platform.python_version(),"synthetic":True,"cycles":[],"checkpoints":[]}
     with TemporaryDirectory() as directory:
         root=Path(directory)
@@ -59,14 +59,14 @@ def run():
         memory=MathematicalMemory(paths[0])
         parent=memory.remember(explore(1.,2.,2.,1.),"synthetic")
         try:
-            for i in range(1,1001):
+            for i in range(1,cycles+1):
                 start=perf_counter_ns()
                 keys=repeat_heartbeats(memory,parent,paths[1],paths[2],2,1.,1)
                 elapsed=perf_counter_ns()-start
                 record=recall_heartbeat(paths[2],keys[0])
                 assert record["resulting_rsi"]==1. and not record["verified"]
                 report["cycles"].append({"cycle":i,"elapsed_ns":elapsed,"heartbeat_ns":record["total_ns"],"stage_ns":record["latency_ns"],"image_bytes":[p.stat().st_size for p in paths]})
-                if i in (10,100,1000):
+                if i in (10,100,1000) or i==cycles:
                     images=tuple(p.read_bytes() for p in paths)
                     start=perf_counter_ns()
                     key=publish_chunks(root/"snapshots.sqlite",images)
