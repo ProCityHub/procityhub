@@ -29,7 +29,7 @@ def profile():
              patch.object(kr,"remember_finding",wrap("reflection_write",kr.remember_finding)), \
              patch.object(ak,"related_findings",wrap("association",ak.related_findings)), \
              patch.object(ak,"compare_conjectures",wrap("comparison",ak.compare_conjectures)), \
-             patch.object(ak,"remember_finding",wrap("comparison_write",ak.remember_finding)):
+             patch.object(ak,"remember_findings",wrap("comparison_batch_write",ak.remember_findings)):
             for _ in range(10):
                 kr.reflection_cycle(path,parent,[4])
     return timings
