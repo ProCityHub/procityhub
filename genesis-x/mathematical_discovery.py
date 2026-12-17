@@ -40,5 +40,5 @@ def explore_relationships(memory, parent_id, count):
     paths = fibonacci_alternatives(parent.proposed, count)
     ratios = [(1.0, a/b, b/a) for a, b in zip(p, p[1:])]
     paths += (simulate("prime-ratios", parent.proposed, ratios),)
-    return tuple(memory.remember(step, f"relationship:{parent_id}:{path.label}:{i}")
+    return memory.remember_many((step, f"relationship:{parent_id}:{path.label}:{i}")
                  for path in paths for i, step in enumerate(path.steps))
