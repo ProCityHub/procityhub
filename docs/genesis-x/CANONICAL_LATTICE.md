@@ -50,3 +50,43 @@ Symmetric data cannot discriminate between the models. Only asymmetric-path expe
 The OAB terms (Observer, Actor, Bridge) in the software are an engineering representation for organizing prediction → observation → error. They are not physical claims about the double-slit apparatus itself.
 
 The "Identity Cylinder" is an engineering ledger of prediction error across observations, not a representation of consciousness or ontological identity.
+
+## Mathematics-first research
+
+Research architect: Adrien D. Thomas / ProCityHub.
+
+Theoretical derivation, symbolic exploration and simulation do not require prior empirical confirmation. Candidate results remain distinct from verified observations. Negative results and unresolved definitions remain part of the research record. This research distinction does not change operational permissions or security controls.
+
+### Homogeneity and domain
+
+For O, A, B > 0 and k > 0, with α + β = 1 exactly:
+
+- C(O, kA, kB) = k C(O, A, B).
+- C(kO, kA, kB) = k² C(O, A, B).
+
+Thus C is degree one in (A, B) for fixed O, and degree two jointly in (O, A, B). These are mathematical identities, not empirical validation of the Lattice Law hypothesis.
+
+### RSI recursion
+
+For positive R and C, following a verified heartbeat:
+
+```
+R_(t+1) = R_t^β · C_t^α
+```
+
+For failed or ambiguous observations, R_(t+1) = R_t. Candidate states are kept separate.
+
+The verified update is jointly degree-one homogeneous in (R, C). For constant C > 0 and n verified updates:
+
+```
+R_n = C · (R_0/C)^(β^n)
+ln(R_n/C) = β^n · ln(R_0/C)
+```
+
+The unique positive fixed point is R = C; the log-space deviation contracts by β per verified update. This is an algebraic consequence, not evidence of AGI or physical predictive advantage.
+
+### Discovery and evidence
+
+Theoretical exploration → derivation → simulation → candidate knowledge may recur without empirical acceptance. The evidence-backed heartbeat remains RAW_PRE → PREDICT → ACT → RAW_POST → DIFF → VERIFY → LEARN. Predictions are frozen before action, observations remain separate, and only verified results update RSI.
+
+Open definitions: mapping the geometric origin to the positive Observer input; the meaning of the distinct 0.6 parameter; the proposed 36/666 geometric mapping; and a Fibonacci propagation equation. No missing values are assumed. The existing interference adjudication status is unchanged.
