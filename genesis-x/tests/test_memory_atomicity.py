@@ -32,3 +32,34 @@ def test_concurrent_chunk_recovery(tmp_path):
     assert len(set(keys))==4
     assert recover_chunks(store,key)==original
     assert all(recover_chunks(store,k)==v for k,v in zip(keys,variants))
+
+
+def test_interrupted_chunk_publication(tmp_path):
+    import subprocess
+    import sys
+    from pathlib import Path
+    store=tmp_path/"interrupt.sqlite"
+    original=(b"a"*8192,b"b",b"c")
+    key=publish_chunks(store,original)
+    script = """
+import os, sqlite3, sys
+from memory_experiments import publish_chunks
+connect=sqlite3.connect
+class Interrupted(sqlite3.Connection):
+    def execute(self, sql, parameters=()):
+        result=super().execute(sql,parameters)
+        if sql.startswith("INSERT INTO manifests"):
+            os._exit(23)
+        return result
+def connection(*args,**kwargs):
+    return connect(*args, factory=Interrupted, **kwargs)
+sqlite3.connect=connection
+publish_chunks(sys.argv[1],(b"new"*4096,b"x",b"y"))
+"""
+    result=subprocess.run([sys.executable,"-c",script,str(store)],
+                          cwd=Path(__file__).resolve().parents[1])
+    assert result.returncode==23
+    assert recover_chunks(store,key)==original
+    with sqlite3.connect(store) as db:
+        assert db.execute("SELECT count(*) FROM manifests").fetchone()[0]==1
+        assert db.execute("SELECT count(*) FROM chunks").fetchone()[0]==3
