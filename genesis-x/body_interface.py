@@ -17,3 +17,12 @@ def evaluate_envelope(envelope: dict) -> dict:
         return {"request_id": request_id, "status": "INVALID_INPUT", "output": None}
     return {"request_id": request_id, "status": "THEORETICAL",
             "output": asdict(candidate)}
+
+
+def remember_envelope(envelope: dict, memory, source: str) -> dict:
+    """Explicit local candidate persistence; never updates verified RSI."""
+    from cognition import Candidate
+    result = evaluate_envelope(envelope)
+    if result["status"] == "THEORETICAL":
+        result["candidate_id"] = memory.remember(Candidate(**result["output"]), source)
+    return result
