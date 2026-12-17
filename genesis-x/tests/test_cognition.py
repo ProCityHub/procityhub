@@ -16,3 +16,23 @@ def test_exploration_rejects_undefined_inputs():
 
     with pytest.raises(ValueError):
         explore(0, 1, 1, 1)
+
+
+def test_simulation_matches_closed_form():
+    from brain import BETA
+    from cognition import simulate
+
+    trajectory = simulate("constant", 1.0, [(1, 2, 2)] * 8)
+    assert len(trajectory.steps) == 8
+    assert math.isclose(trajectory.final, 2 * (1 / 2) ** (BETA ** 8))
+    assert trajectory.initial == 1.0
+
+
+def test_comparison_and_empty_trajectory():
+    from cognition import compare, simulate
+
+    left = simulate("left", 1, [(1, 2, 2)])
+    right = simulate("right", 1, [(1, 4, 4)])
+    assert compare(left, right) < 0
+    assert compare(left, left) == 0
+    assert simulate("empty", 1, []).final == 1
