@@ -26,3 +26,15 @@ def remember_envelope(envelope: dict, memory, source: str) -> dict:
     if result["status"] == "THEORETICAL":
         result["candidate_id"] = memory.remember(Candidate(**result["output"]), source)
     return result
+
+
+def evaluate_research_cycle(envelope, memory, knowledge_path, journal_path, verified_rsi):
+    """Explicit local host invocation; paths and verified state supplied by host."""
+    from heartbeat_memory import repeat_heartbeats
+    if envelope.get("operation") != "mathematical_research_cycle":
+        return {"status": "NOT_IMPLEMENTED", "output": None}
+    values = envelope["inputs"]
+    keys = repeat_heartbeats(memory, values["parent_id"], knowledge_path,
+                             journal_path, values["count"], verified_rsi, values["cycles"])
+    return {"request_id": envelope.get("request_id"), "status": "THEORETICAL",
+            "output": {"heartbeat_ids": keys}}
