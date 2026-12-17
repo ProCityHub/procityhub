@@ -36,6 +36,7 @@ jobs:
         run: pip install pytest
 
       - name: Run stability probe
+        id: stability
         working-directory: genesis-x
         run: |
           python3 << 'EOF'
@@ -102,6 +103,8 @@ jobs:
           except ValueError:
               check("O > 1 raises ValueError", True)
 
+          with open('stability-results.json', 'w') as report:
+              json.dump(results, report, indent=2)
           print(json.dumps(results, indent=2))
 
           if results["failed"] > 0:
@@ -113,15 +116,8 @@ jobs:
 
       - name: Run full test suite
         working-directory: genesis-x
-        run: pytest tests/ -v
-
-      - name: Upload stability report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: stability-report
-          path: genesis-x/.pytest_cache/
-          retention-days: 7
+        id: pytest
+        run: pytest tests/ -v --junitxml=test-results.xml
 
       - name: Brain gate — observe & falsify
         if: always()
@@ -129,5 +125,16 @@ jobs:
           python3 ci-fix-bot/brain_gate.py observe \
             --agent numerical-stability \
             --label "stability-${{ github.run_id }}" \
-            --observed "${{ (job.status == 'success' && 1.0) || 0.0 }}" || true
-          python3 ci-fix-bot/brain_gate.py falsify --agent numerical-stability || true
+            --observed "${{ (steps.pytest.outcome == 'success' && steps.stability.outcome == 'success' && 1.0) || 0.0 }}"
+          python3 ci-fix-bot/brain_gate.py falsify --agent numerical-stability
+      - name: Upload stability report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stability-report
+          path: |
+            genesis-x/stability-results.json
+            genesis-x/test-results.xml
+            .garvis/brain-ledger.json
+          retention-days: 7
+
