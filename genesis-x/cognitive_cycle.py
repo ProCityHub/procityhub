@@ -24,3 +24,14 @@ def cognitive_cycle(memory, recalled_id: int, count: int) -> CycleResult:
                 for trajectory in (forward, reverse)
                 for index, step in enumerate(trajectory.steps))
     return CycleResult(recalled_id, ids, difference)
+
+
+def knowledge_cycle(memory, recalled_id, count, knowledge_path, conjectures, inputs):
+    """Extend a finite candidate cycle with separately persisted exact findings."""
+    from knowledge_memory import remember_finding
+    samples = tuple(inputs)
+    result = cognitive_cycle(memory, recalled_id, count)
+    keys = tuple(remember_finding(knowledge_path, conjecture, samples,
+                                 f"candidate-cycle:{recalled_id}")
+                 for conjecture in conjectures)
+    return result, keys
