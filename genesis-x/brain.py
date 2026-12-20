@@ -165,7 +165,10 @@ def qm_visibility(A: float, B: float, O: float = 1.0) -> float:
     """
     A, B, O = validate_inputs(A, B, O)
     scale = max(A, B)
-    return 2.0 * O * math.sqrt(A / scale) * math.sqrt(B / scale) / (A / scale + B / scale)
+    # Taking the ratio first can underflow even when visibility is representable.
+    small = min(A, B)
+    root_ratio = math.sqrt(small) / math.sqrt(scale)
+    return (2.0 * O * root_ratio) / (1.0 + small / scale)
 
 
 def phi_visibility(A: float, B: float, O: float = 1.0) -> float:
