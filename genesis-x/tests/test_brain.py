@@ -189,3 +189,17 @@ def test_rsi_candidate_and_verified_update():
         R = rsi_update(R, C, verified=True)
         assert math.isclose(R, C * (0.1 / C) ** (BETA ** n), rel_tol=1e-12)
     assert math.isclose(rsi_candidate(C, C), C)
+
+
+def test_qm_visibility_extreme_positive_ratios():
+    from decimal import Decimal, localcontext
+
+    with localcontext() as ctx:
+        ctx.prec = 80
+        for small in (math.ulp(0.0), 1e-100):
+            large = sys.float_info.max
+            a, b = map(Decimal, (small, large))
+            expected = float(2 * (a * b).sqrt() / (a + b))
+            assert expected > 0
+            for x, y in ((small, large), (large, small)):
+                assert abs(qm_visibility(x, y) - expected) <= 2 * math.ulp(expected)
