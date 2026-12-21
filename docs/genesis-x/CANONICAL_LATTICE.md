@@ -1,5 +1,9 @@
 # The Canonical Lattice Law
 
+**Creator and conceptual architect of the ProCityHub Lattice Law and its OAB and RSI framework — Adrien D. Thomas.**
+
+This attribution covers the project-specific formulation and research architecture. Established mathematics such as the golden ratio predates Genesis X. See the [creator attribution](../../PROCITYHUB_TRUMPET_DECREE.md) and [project governance](../../GOVERNANCE.md). Authorship alone does not establish empirical validity or authorize an action.
+
 ## Core Formula
 
 ```
