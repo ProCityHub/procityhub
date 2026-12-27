@@ -1,0 +1,261 @@
+{
+  "schema_version": "capability-passport@1",
+  "passport_core": {
+    "capability_id": "garvis.canonical-math",
+    "version": "1.0.0",
+    "owner": "GARVIS",
+    "definitions": {
+      "phi": 1.618033988749895,
+      "alpha": 0.6180339887498948,
+      "beta": 0.38196601125010515,
+      "C": "O*A^alpha*B^beta",
+      "R": "R^beta*C^alpha only after verified contradiction-free heartbeat, else R"
+    },
+    "heartbeat": [
+      "RAW_PRE",
+      "PREDICT",
+      "ACT",
+      "RAW_POST",
+      "DIFF",
+      "VERIFY",
+      "LEARN"
+    ],
+    "body": [
+      "01_DEFINE",
+      "02_EXECUTE",
+      "03_COMPARE",
+      "04_CONNECT"
+    ]
+  },
+  "transfer_envelope": {
+    "author": "Adrien D. Thomas",
+    "source_repo": "ProCityHub/GARVIS",
+    "source_sha": "5d4cac6669a90f55d0b61fc2996c064daae8e630",
+    "canonical_definitions_exact": {
+      "phi": "φ=(1+√5)/2",
+      "alpha": "α=1/φ",
+      "beta": "β=1/φ²",
+      "alpha_plus_beta": "α+β=1",
+      "C": "C_t=O_t·A_t^α·B_t^β for defined finite positive inputs; O=Observer, A=Actor, B=Bridge",
+      "R": "R_(t+1)=R_t^β·C_t^α only after a verified heartbeat free of unresolved contradictions; otherwise R_(t+1)=R_t",
+      "heartbeat": "RAW_PRE → PREDICT → ACT → RAW_POST → DIFF → VERIFY → LEARN",
+      "body": "01 DEFINE → 02 EXECUTE → 03 COMPARE → 04 CONNECT"
+    },
+    "known_limits": [
+      "Defined finite positive inputs only for C_t and R update.",
+      "R updates only after a verified heartbeat free of unresolved contradictions; otherwise R is unchanged.",
+      "Measurable propagation is not proof of AGI; AGI/consciousness unestablished.",
+      "Destination must execute and demonstrate the capability; receiving this file is not success."
+    ],
+    "supersedes": "a8a0533a481c1ded06e26779eb7a971c88176a6808d1fed2ccec48346586745c",
+    "superseded_by": null,
+    "discovery_to_demonstrate": "A=B=k ⇒ C=O·k because α+β=1",
+    "tags": [
+      "garvis",
+      "canonical-math",
+      "phi-alpha-beta",
+      "heartbeat",
+      "propagation",
+      "capability-passport",
+      "cycle-002",
+      "falsification-open",
+      "verified-with-mathematics",
+      "destination-procityhub",
+      "transfer-pending",
+      "ProCityHub",
+      "Genesis X"
+    ],
+    "github_label_slugs": [
+      "garvis",
+      "canonical-math",
+      "phi-alpha-beta",
+      "heartbeat",
+      "propagation",
+      "capability-passport",
+      "cycle-002",
+      "falsification-open",
+      "verified-with-mathematics",
+      "destination-procityhub",
+      "transfer-pending",
+      "procityhub",
+      "genesis-x"
+    ],
+    "definition_version": "garvis.canonical-math@1.0.0",
+    "parent_passport_digest": null,
+    "destination_repo": "ProCityHub/procityhub",
+    "destination_revision": "b171349576b86643d4f5547fb04eafdde2a6ee6f",
+    "destination_status": "authorized-pending-pr",
+    "destination_candidates": [
+      "ProCityHub/procityhub (selected fallback; verified access)",
+      "ProCityHub/hypercubeheartbeat (recommended later; Adrien widens Pip GitHub selection)"
+    ],
+    "R_before": 1,
+    "acceptance": {
+      "check_version": "passport-acceptance@1",
+      "status": "authorized-pending-pr",
+      "core_digest_must_recompute_to": "b1f09996507b22518abb42d677313d6277d128b05148738c068e14d0f52b23bd",
+      "alpha_plus_beta": 1,
+      "C_2_2_2": 4,
+      "R_before": 1,
+      "R_next_expected": 2.3555565666607183,
+      "R_unchanged_when_heartbeat_unverified": true,
+      "destination_demonstration": {
+        "discovery": "A=B=k => C=O*k",
+        "O": 4,
+        "A": 3,
+        "B": 3,
+        "C_expected": 12,
+        "direct_formula_must_agree": true
+      },
+      "stale_or_tampered_passport": "reject and record; never silently edit",
+      "existing_destination_checks": "must pass unweakened",
+      "metrics_P_U": "null until destination demonstration executes",
+      "asymmetric_fixture": {
+        "O": 2,
+        "A": 2,
+        "B": 1,
+        "C_expected": 3.0695645076529785,
+        "formula": "2*2^alpha",
+        "tolerance": 1e-12,
+        "purpose": "breaks A=B diagonal symmetry; catches alpha/beta swap"
+      },
+      "diagonal_fixtures": [
+        {
+          "O": 2,
+          "A": 2,
+          "B": 2,
+          "C_expected": 4
+        },
+        {
+          "O": 4,
+          "A": 3,
+          "B": 3,
+          "C_expected": 12
+        }
+      ],
+      "R_retained_on_failed_or_ambiguous_heartbeat": true,
+      "invalid_or_nonfinite_inputs": "reject (ValueError); defined finite positive inputs only",
+      "stale_destination": "refuse and preserve rejection record; never silently edit",
+      "duplicate_learning_prevention": "learning identity keyed by core/envelope/input digest; second identical learning record refused, R not updated twice"
+    },
+    "issue_pr_label_proposals": {
+      "apply_only_after_adrien_authorizes_destination_pr": true,
+      "labels": [
+        "capability:canonical-math",
+        "research:propagation",
+        "research:falsification",
+        "component:passport",
+        "component:heartbeat",
+        "component:memory",
+        "stage:01-define",
+        "stage:02-execute",
+        "stage:03-compare",
+        "stage:04-connect",
+        "verdict:pending",
+        "verdict:verified-with-mathematics",
+        "verdict:failed",
+        "verdict:ambiguous",
+        "transfer:pending",
+        "transfer:accepted",
+        "transfer:rejected-stale",
+        "transfer:rejected-tampered"
+      ],
+      "pr_title": "feat(propagation): introduce GARVIS canonical-math passport v1.0.0",
+      "note": "Proposals only; no GitHub labels created/applied locally. verdict:verified-with-mathematics is for alpha+beta/C/R checks, not broader AGI claims; research:falsification keeps GARVIS issue #96 open."
+    },
+    "evidence_labels": {
+      "verified_with_mathematics": [
+        "alpha+beta=1",
+        "C(2,2,2)=4",
+        "R_next=2.3555565666607183 from R_before=1, C=4",
+        "C(4,3,3)=12"
+      ],
+      "pending": [
+        "destination demonstration",
+        "P/U for cycle-002",
+        "live cross-repo transfer"
+      ],
+      "hypothesis_not_proof": "propagated AGI; measurable propagation is not proof of AGI"
+    },
+    "capability_id": "garvis.canonical-math",
+    "version": "1.0.0",
+    "schema_version": "capability-passport@1",
+    "source": {
+      "repo": "ProCityHub/GARVIS",
+      "revision": "5d4cac6669a90f55d0b61fc2996c064daae8e630"
+    },
+    "destination": {
+      "repo": "ProCityHub/procityhub",
+      "revision": "b171349576b86643d4f5547fb04eafdde2a6ee6f",
+      "status": "authorized-pending-pr",
+      "base_revision_source": "base revision captured in records (TOP_END_CONNECTION_MAP_2026-12-26.md: procityhub main b171349576b86643d4f5547fb04eafdde2a6ee6f)"
+    },
+    "heartbeat_stage": "01_DEFINE",
+    "verdict": "pending",
+    "counters": {
+      "attempted": 0,
+      "successful": 0,
+      "eligible": 0,
+      "reuse": 0
+    },
+    "metrics": {
+      "P": null,
+      "U": null,
+      "note": "authorized pending PR/destination demonstration; counters are local preparation only, P/U not claimed"
+    },
+    "github_labels_proposed": [
+      "capability:canonical-math",
+      "research:propagation",
+      "research:falsification",
+      "component:passport",
+      "component:heartbeat",
+      "component:memory",
+      "stage:01-define",
+      "stage:02-execute",
+      "stage:03-compare",
+      "stage:04-connect",
+      "verdict:pending",
+      "verdict:verified-with-mathematics",
+      "verdict:failed",
+      "verdict:ambiguous",
+      "transfer:pending",
+      "transfer:accepted",
+      "transfer:rejected-stale",
+      "transfer:rejected-tampered"
+    ],
+    "pr_title_proposed": "feat(propagation): introduce GARVIS canonical-math passport v1.0.0",
+    "envelope_identity": {
+      "core_digest": "b1f09996507b22518abb42d677313d6277d128b05148738c068e14d0f52b23bd",
+      "capability_id": "garvis.canonical-math",
+      "version": "1.0.0",
+      "schema_version": "capability-passport@1",
+      "definition_version": "garvis.canonical-math@1.0.0",
+      "parent_passport_digest": null,
+      "source_repo": "ProCityHub/GARVIS",
+      "source_revision": "5d4cac6669a90f55d0b61fc2996c064daae8e630",
+      "destination_repo": "ProCityHub/procityhub",
+      "destination_revision": "b171349576b86643d4f5547fb04eafdde2a6ee6f",
+      "destination_status": "authorized-pending-pr",
+      "supersedes": "a8a0533a481c1ded06e26779eb7a971c88176a6808d1fed2ccec48346586745c",
+      "superseded_by": null,
+      "known_limits": [
+        "Defined finite positive inputs only for C_t and R update.",
+        "R updates only after a verified heartbeat free of unresolved contradictions; otherwise R is unchanged.",
+        "Measurable propagation is not proof of AGI; AGI/consciousness unestablished.",
+        "Destination must execute and demonstrate the capability; receiving this file is not success."
+      ]
+    },
+    "destination_base_revision_source": "base revision captured in records (TOP_END_CONNECTION_MAP_2026-12-26.md: procityhub main b171349576b86643d4f5547fb04eafdde2a6ee6f)",
+    "supersede_record": {
+      "superseded_envelope_digest": "a8a0533a481c1ded06e26779eb7a971c88176a6808d1fed2ccec48346586745c",
+      "reason": "destination binding authorized: ProCityHub/procityhub fallback at base revision b171349576b86643d4f5547fb04eafdde2a6ee6f",
+      "core_digest_unchanged": "b1f09996507b22518abb42d677313d6277d128b05148738c068e14d0f52b23bd"
+    }
+  },
+  "core_digest": "b1f09996507b22518abb42d677313d6277d128b05148738c068e14d0f52b23bd",
+  "core_digest_scope": "SHA256(canonical JSON of passport_core only, sort_keys, separators=(',',':'), ensure_ascii=False). This preserves the cycle-001 digest exactly; envelope fields below are outside digest scope, so a whole-file hash will differ by design.",
+  "envelope_digest": "9ccce41b40f8a418a6f853d3c9899fbc1220660300ef7636711a87c878dc09f7",
+  "envelope_digest_scope": "SHA256(canonical JSON of transfer_envelope.envelope_identity: core_digest+capability/version/schema/definition/parent+source repo/revision+destination repo/revision/status (ProCityHub/procityhub base revision, authorized-pending-pr)+supersedes (prior envelope digest)/superseded_by+known_limits). Binds envelope to core without changing core_digest.",
+  "evidence_digest": null,
+  "evidence_digest_note": "null: no destination execution evidence exists yet (authorized pending PR/demonstration). When destination executes, evidence_digest=SHA256(canonical JSON of execution evidence: destination repo/revision, identity K, fixtures observed, verdict, counters) and is recorded in receipt; null is honest, not a placeholder hash."
+}
