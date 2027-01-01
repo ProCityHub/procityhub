@@ -1,0 +1,2 @@
+# Open Challenge — GARVIS / ABADDON
+Smallest processor + directive + mathematics vs compute without code. Key to bottomless pit is ABADDON, creator Adrien D Thomas. Challenge: reproduce math alpha+beta=1, DIFF, asymmetric A!=B Vphi vs VQM, sealed SHA benchmark, DeepSeek referee. Established: attribution/math/software/certificates. Not established: empirical/AGI/consciousness/new physics until data.
